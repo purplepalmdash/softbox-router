@@ -1,0 +1,56 @@
+name: release-and-sync
+
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+    paths:
+      - 'issues/**'
+      - 'pm/**'
+      - 'scripts/github_sync.py'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+jobs:
+  sync-project:
+    if: github.ref_type == 'branch' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Sync labels / milestones / issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: python3 scripts/github_sync.py all
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release assets
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="$VERSION" bash scripts/build-release.sh
+          ls -la dist/
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ASSET="dist/softbox-router-v${VERSION}.tar.gz"
+          ASSET_SHA="dist/softbox-router-v${VERSION}.tar.gz.sha256"
+          if ! gh release view "v${VERSION}" >/dev/null 2>&1; then
+            gh release create "v${VERSION}" --title "SoftBox Router v${VERSION}" --notes-file RELEASE_NOTES.md
+          fi
+          gh release upload "v${VERSION}" "$ASSET" "$ASSET_SHA" --clobber
