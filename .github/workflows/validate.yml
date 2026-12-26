@@ -1,0 +1,45 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 网卡自动探测脚本语法/帮助
+        run: |
+          bash -n install.sh scripts/*.sh
+          bash install.sh --help >/dev/null
+      - name: Python 语法检查
+        run: |
+          python3 -m py_compile dashboard/luci-lite/server.py scripts/github_sync.py scripts/openwrt-migrate.py
+      - name: 校验任务与项目管理数据
+        run: python3 scripts/github_sync.py --dry-run
+      - name: 文档链接检查
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          root=pathlib.Path("."); bad=[]
+          files=[root/"README.md",root/"ROADMAP.md",root/"CHANGELOG.md",root/"RELEASE_NOTES.md",*sorted((root/"docs").glob("*.md")),*sorted((root/"issues").glob("*.md"))]
+          for md in files:
+              for m in re.finditer(r"\]\(([^)#]+)\)", md.read_text(encoding="utf-8")):
+                  t=m.group(1).strip()
+                  if t.startswith(("http","mailto:")): continue
+                  if not (md.parent/t).resolve().exists(): bad.append((str(md),t))
+          for b in bad: print("broken link:", b)
+          sys.exit(1 if bad else 0)
+          PY
+      - name: 敏感信息扫描（禁止入库项）
+        run: |
+          if grep -rnE '(ADMIN_PASSWORD|WIFI_PASSWORD)=["'"'"']?[A-Za-z0-9_-]{9,}' --include='*.sh' --include='*.json' --include='*.conf' . | grep -v 'CHANGE_ME'; then
+            echo '发现疑似真实密码，请检查'; exit 1
+          fi
+          if grep -rnE '(subscription|订阅|vless://|vmess://|trojan://)' --include='*.json' --include='*.conf' --include='*.sh' . | grep -v 'scripts/openwrt-migrate.py' | grep -v 'install.sh' | grep -v '\.md:'; then
+            echo '发现疑似订阅/节点凭据，请检查'; exit 1
+          fi

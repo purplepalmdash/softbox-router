@@ -1,0 +1,15 @@
+[Unit]
+Description=SoftBox: ensure NetworkManager LAN bridge port (lan-port-lan) is attached
+Documentation=https://github.com/purplepalmdash/softbox-router/blob/main/docs/install.md
+After=NetworkManager.service network.target
+Wants=NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/softbox-lan-port.sh
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

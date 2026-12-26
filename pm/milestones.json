@@ -1,0 +1,18 @@
+[
+  {
+    "title": "M1 核心安装与网络",
+    "description": "一键安装/自动探测网卡、nftables NAT 与防火墙、dnsmasq DHCP/DNS、重启自恢复。"
+  },
+  {
+    "title": "M2 管理面板与无线",
+    "description": "2018 状态/配置面板、Wi-Fi AP（5GHz VHT80/2.4GHz 回退）。"
+  },
+  {
+    "title": "M3 透明代理与迁移",
+    "description": "v2rayA TPROXY/redirect 集成与 DNS 分流；OpenWrt 端口转发/静态 DHCP 迁移。"
+  },
+  {
+    "title": "M4 质量、文档与发布",
+    "description": "备份恢复、RPS/桥端口保障、文档体系、Issue/PM、CI 与 v1.0.0 交付包。"
+  }
+]

@@ -1,0 +1,16 @@
+[Unit]
+Description=hostapd AP on wlp5s0 (bridge br0) for SoftBox router
+Documentation=https://github.com/purplepalmdash/softbox-router/blob/main/docs/wifi.md
+After=network.target sys-subsystem-net-devices-br0.device sys-subsystem-net-devices-wlp5s0.device
+Wants=network.target sys-subsystem-net-devices-br0.device sys-subsystem-net-devices-wlp5s0.device
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/ip link set dev wlp5s0 up
+ExecStart=/usr/sbin/hostapd /etc/hostapd/lan.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

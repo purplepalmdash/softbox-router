@@ -1,0 +1,14 @@
+[Unit]
+Description=SoftBox RPS packet steering (WAN rx CPU0 / LAN rx CPU1, mirror OpenWrt packet_steering)
+Documentation=https://github.com/purplepalmdash/softbox-router/blob/main/docs/performance.md
+After=network.target NetworkManager.service sys-subsystem-net-devices-enp1s0.device sys-subsystem-net-devices-enx00e04c680206.device
+Wants=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/softbox-packet-steering.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

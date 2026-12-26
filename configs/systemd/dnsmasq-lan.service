@@ -1,0 +1,15 @@
+[Unit]
+Description=dnsmasq LAN DHCP/DNS for SoftBox router
+Documentation=https://github.com/purplepalmdash/softbox-router/blob/main/docs/network.md
+After=network.target NetworkManager.service sys-subsystem-net-devices-br0.device
+Wants=network.target sys-subsystem-net-devices-br0.device
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/dnsmasq-lan.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

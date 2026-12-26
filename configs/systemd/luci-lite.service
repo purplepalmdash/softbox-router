@@ -1,0 +1,15 @@
+[Unit]
+Description=SoftBox LuCI-like status/config dashboard (port 2018)
+Documentation=https://github.com/purplepalmdash/softbox-router/blob/main/docs/dashboard.md
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/lib/luci-lite/server.py --port 2018
+Restart=on-failure
+RestartSec=2
+User=root
+
+[Install]
+WantedBy=multi-user.target

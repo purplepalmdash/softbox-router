@@ -1,0 +1,32 @@
+# hostapd AP 模板（5GHz VHT80 默认，2.4GHz 可回退）
+# 部署：复制到主机 /etc/hostapd/lan.conf，chmod 600，并替换 wpa_passphrase
+# wlp5s0 无线芯片：Realtek RTL8821CE（rtw88_8821ce，rtw88 驱动），1×1 802.11ac，单射频。
+# 默认 5GHz 802.11ac VHT80：ch149（5745MHz），中心 155，PHY 最高约 390Mbps（1×1 VHT MCS9）。
+# RTL8821CE 同一时间只能工作在 2.4GHz 或 5GHz（单射频，iw 报告不支持 interface combinations）；
+# 若需要更好的穿墙/兼容性，改用 2.4GHz 模板：hw_mode=g、channel=6，去掉 ieee80211ac/ht_capab/vht_* 行。
+# 详见 docs/wifi.md。
+
+interface=wlp5s0
+driver=nl80211
+ctrl_interface=/run/hostapd
+ctrl_interface_group=0
+bridge=br0
+
+ssid=SoftBox-AP
+utf8_ssid=1
+hw_mode=a
+channel=149
+country_code=CN
+ieee80211n=1
+ieee80211ac=1
+ht_capab=[HT40+]
+vht_oper_chwidth=1
+vht_oper_centr_freq_seg0_idx=155
+wmm_enabled=1
+
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+wpa_passphrase=CHANGE_ME_TO_A_STRONG_PASSPHRASE
