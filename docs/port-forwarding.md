@@ -55,3 +55,5 @@ curl -s -u admin:"$ADMIN_PW" -H 'Content-Type: application/json' \
   -d '{"rules":[{"name":"ssh-host1","proto":"both","wan_port":10022,"lan_ip":"10.171.172.21","lan_port":22,"enabled":true}]}' \
   http://127.0.0.1:2018/api/portforwards
 ```
+
+> AI生成

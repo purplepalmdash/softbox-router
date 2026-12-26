@@ -89,3 +89,5 @@ EOF
 - 面板 **Factory Reset**（`/config` 里输入 RESET）：恢复默认 LAN `.172.1/24`、默认 DHCP、默认 WiFi、清空端口转发。
 - 备份恢复：`sudo bash /usr/local/sbin/router-restore-config.sh <backup.tar.gz> --apply`。
 - 重新跑安装：`sudo bash install.sh`（幂等：保留已有端口转发/静态租约/默认密码；会对齐配置）。
+
+> AI生成
