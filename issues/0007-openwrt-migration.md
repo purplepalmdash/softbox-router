@@ -2,6 +2,7 @@
 title: OpenWrt 端口转发与静态 DHCP 迁移工具
 labels: type/task, area/tooling, priority/P2
 milestone: M3 透明代理与迁移
+state: closed
 ---
 
 ## 背景

@@ -1,13 +1,20 @@
-# SoftBox Router v1.0.0
+# SoftBox Router v1.0.1
 
-把一台 **Ubuntu 22.04 Desktop x86_64 小主机** 快速变成可配置软路由的首个公开版本。
+在 v1.0.0 基础上补全开源项目规范与社区文档的维护版本；功能、安装流程与交付包内容向后兼容。
 
 ## 交付物
 
 | 文件 | 说明 |
 | --- | --- |
-| `softbox-router-v1.0.0.tar.gz` | 离线交付包：`install.sh` + `configs/` + `dashboard/` + `scripts/` + `docs/` + README/ROADMAP/CHANGELOG/RELEASE_NOTES/LICENSE |
-| `softbox-router-v1.0.0.tar.gz.sha256` | 校验文件 |
+| `softbox-router-v1.0.1.tar.gz` | 离线交付包：`install.sh` + `configs/` + `dashboard/` + `scripts/` + `docs/` + `CONTRIBUTING.md` / `SECURITY.md` / `CODE_OF_CONDUCT.md` + README/ROADMAP/CHANGELOG/RELEASE_NOTES/LICENSE |
+| `softbox-router-v1.0.1.tar.gz.sha256` | 校验文件 |
+
+## 本次更新
+
+- 新增 [CONTRIBUTING.md](https://github.com/purplepalmdash/softbox-router/blob/main/CONTRIBUTING.md)、[SECURITY.md](https://github.com/purplepalmdash/softbox-router/blob/main/SECURITY.md)、[CODE_OF_CONDUCT.md](https://github.com/purplepalmdash/softbox-router/blob/main/CODE_OF_CONDUCT.md)。
+- README 增加 CI / Release / License 徽章；交付包包含上述社区文档。
+- Issue 同步支持 `state: open|closed`：已完成任务在 `issues/*.md` 标记 `state: closed` 后自动关闭 GitHub Issue。
+- `issues/0001`–`0010`（v1.0.0 开发任务）全部标记完成并关闭。
 
 ## 亮点
 
@@ -22,17 +29,17 @@
 ## 快速开始
 
 ```bash
-tar -xzf softbox-router-v1.0.0.tar.gz && cd softbox-router
+tar -xzf softbox-router-v1.0.1.tar.gz && cd softbox-router
 bash install.sh --detect-only
 sudo bash install.sh              # 保留桌面加 --keep-desktop
 ```
 
-安装后查看 `/root/router-install-info.txt`（600）。完整指南见 `docs/install.md`。
+安装后查看 `/root/router-install-info.txt`（600）。完整指南见 `docs/install.md`；参与贡献见 `CONTRIBUTING.md`。
 
 ## 校验
 
 ```bash
-sha256sum -c softbox-router-v1.0.0.tar.gz.sha256
+sha256sum -c softbox-router-v1.0.1.tar.gz.sha256
 ```
 
 ## 已知限制

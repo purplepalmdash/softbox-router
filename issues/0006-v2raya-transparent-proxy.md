@@ -2,6 +2,7 @@
 title: v2rayA 2.5.18 集成（TPROXY / redirect + DNS）
 labels: type/task, area/network, priority/P1
 milestone: M3 透明代理与迁移
+state: closed
 ---
 
 ## 背景

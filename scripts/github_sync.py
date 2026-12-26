@@ -6,7 +6,9 @@
   GITHUB_TOKEN=xxx GITHUB_REPO=owner/repo \
       python3 scripts/github_sync.py all                   # labels|milestones|issues|all
 
-脚本幂等：已存在的标签、里程碑、同标题 Issue 不会重复创建；不覆盖 GitHub 上已有内容。
+脚本幂等：已存在的标签、里程碑、同标题 Issue 不会重复创建；不覆盖已有 Issue 正文。
+Issue 的开关状态由本地 state（open/closed）决定：state: closed 会把 GitHub 上仍打开的
+同标题 Issue 关闭（state_reason=completed），不会自动重开。
 仅依赖 Python 标准库。
 """
 from __future__ import annotations
@@ -58,6 +60,7 @@ def parse_issue(path: Path) -> dict:
         "title": meta.get("title", "").strip(),
         "labels": labels,
         "milestone": meta.get("milestone", "").strip() or None,
+        "state": (meta.get("state", "open").strip().lower() or "open"),
         "body": m.group(2).strip(),
     }
 
@@ -88,6 +91,8 @@ def validate(labels: list[dict], milestones: list[dict], issues: list[dict]) -> 
                 errors.append(f"{f}: 标签 '{lab}' 未在 pm/labels.json 中定义")
         if issue["milestone"] and issue["milestone"] not in milestone_titles:
             errors.append(f"{f}: 里程碑 '{issue['milestone']}' 未在 pm/milestones.json 中定义")
+        if issue["state"] not in ("open", "closed"):
+            errors.append(f"{f}: state 必须为 open 或 closed（当前 '{issue['state']}'）")
         if not issue["body"]:
             errors.append(f"{f}: 正文为空")
     return errors
@@ -179,29 +184,52 @@ def sync_milestones(gh: GitHub, milestones: list[dict]) -> dict[str, int]:
     return existing
 
 
-def sync_issues(gh: GitHub, issues: list[dict], milestone_numbers: dict[str, int]) -> int:
+def sync_issues(gh: GitHub, issues: list[dict], milestone_numbers: dict[str, int]) -> tuple[int, int]:
     route = f"repos/{gh.repo}/issues"
-    existing = set()
+    existing: dict[str, dict] = {}
     for item in gh.get_paged(route, {"state": "all"}):
         if "pull_request" not in item:
-            existing.add(item["title"])
+            existing[item["title"]] = item
     created = 0
+    closed = 0
+
+    def close_issue(title: str, number: int) -> int:
+        gh.request("PATCH", f"{route}/{number}", {
+            "state": "closed",
+            "state_reason": "completed",
+        })
+        print(f"  x 关闭 Issue: {title} (#{number})")
+        return closed + 1
+
     for issue in issues:
-        if issue["title"] in existing:
-            print(f"  = Issue 已存在: {issue['title']}")
+        item = existing.get(issue["title"])
+        if item is None:
+            payload: dict = {
+                "title": issue["title"],
+                "body": issue["body"],
+                "labels": issue["labels"],
+            }
+            if issue["milestone"]:
+                payload["milestone"] = milestone_numbers.get(issue["milestone"])
+            data = gh.request("POST", route, payload)
+            print(f"  + 创建 Issue: {issue['title']} (#{data.get('number')})")
+            created += 1
+            if issue["state"] == "closed":
+                closed = close_issue(issue["title"], data["number"])
             continue
-        payload: dict = {
-            "title": issue["title"],
-            "body": issue["body"],
-            "labels": issue["labels"],
-        }
-        if issue["milestone"]:
-            payload["milestone"] = milestone_numbers.get(issue["milestone"])
-        data = gh.request("POST", route, payload)
-        print(f"  + 创建 Issue: {issue['title']} (#{data.get('number')})")
-        created += 1
-    print(f"  Issue 同步完成：新建 {created} 个")
-    return created
+
+        number = item["number"]
+        if issue["state"] == "closed" and item.get("state") == "open":
+            closed = close_issue(issue["title"], number)
+        elif issue["state"] == "closed":
+            print(f"  = Issue 已关闭: {issue['title']} (#{number})")
+        elif item.get("state") == "closed":
+            print(f"  ! Issue 在 GitHub 已关闭，本地为 open，不自动重开: {issue['title']} (#{number})")
+        else:
+            print(f"  = Issue 已存在: {issue['title']} (#{number})")
+
+    print(f"  Issue 同步完成：新建 {created} 个，关闭 {closed} 个")
+    return created, closed
 
 
 # --------------------------------------------------------------------------- #
@@ -215,7 +243,7 @@ def print_summary(labels: list[dict], milestones: list[dict], issues: list[dict]
     print("\nIssue 草案:")
     for issue in issues:
         ms = issue["milestone"] or "-"
-        print(f"  - {issue['file']} | {issue['title']} | {ms} | {', '.join(issue['labels'])}")
+        print(f"  - {issue['file']} | {issue['state']} | {issue['title']} | {ms} | {', '.join(issue['labels'])}")
 
 
 def main(argv: list[str]) -> int:

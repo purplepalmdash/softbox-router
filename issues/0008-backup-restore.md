@@ -2,6 +2,7 @@
 title: 配置备份与恢复脚本
 labels: type/task, area/system, priority/P1
 milestone: M4 质量、文档与发布
+state: closed
 ---
 
 ## 背景

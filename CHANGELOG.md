@@ -2,6 +2,24 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格。
 
+## [1.0.1] - 2026-12-26
+
+开源项目规范与社区文档补全。
+
+### Added
+
+- `CONTRIBUTING.md`：问题报告、本地开发/自检、PR 与发布流程。
+- `SECURITY.md`：支持的版本、私密漏洞报告渠道与已知安全边界。
+- `CODE_OF_CONDUCT.md`：社区行为准则。
+- README 增加 CI / Release / License 徽章与「参与贡献与安全」入口；详细路线图与后续可认领任务。
+- `github_sync.py` 支持 `issues/*.md` 的 `state: open|closed`：`state: closed` 会自动关闭 GitHub 上同标题的打开 Issue（`state_reason=completed`），不会自动重开。
+- `build-release.sh` 交付包纳入 `CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md`。
+
+### Changed
+
+- `issues/0001`–`issues/0010` 标记为 `state: closed`（v1.0.0 交付任务均已完成）；由 `release-and-sync` workflow 自动同步关闭。
+- `install.sh` / `build-release.sh` 版本号升至 `1.0.1`；更新 `docs/project-management.md`、`docs/publishing.md`、`ROADMAP.md`。
+
 ## [1.0.0] - 2026-12-26
 
 首个公开版本（SoftBox Router）：把 Ubuntu 22.04 Desktop x86_64 小主机变成可配置软路由。
@@ -29,3 +47,5 @@
 
 - 需要三块网卡（WAN/LAN 有线/LAN 无线 AP）；无线网卡需支持 AP 模式；暂不支持无 WiFi 主机与 IPv6 下发。
 - 其余硬件/驱动组合未逐一验证。
+
+> AI生成

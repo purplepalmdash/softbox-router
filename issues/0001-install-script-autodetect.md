@@ -2,6 +2,7 @@
 title: 一键安装脚本：网卡自动探测与参数校验
 labels: type/task, area/tooling, priority/P1
 milestone: M1 核心安装与网络
+state: closed
 ---
 
 ## 背景

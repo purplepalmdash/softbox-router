@@ -2,6 +2,7 @@
 title: Wi-Fi AP（5GHz VHT80 默认，2.4GHz 可回退）
 labels: type/task, area/network, priority/P1
 milestone: M2 管理面板与无线
+state: closed
 ---
 
 ## 背景

@@ -2,6 +2,7 @@
 title: 2018 状态/配置面板（LAN/DHCP/WiFi/端口转发/Factory Reset）
 labels: type/task, area/system, priority/P1
 milestone: M2 管理面板与无线
+state: closed
 ---
 
 ## 背景

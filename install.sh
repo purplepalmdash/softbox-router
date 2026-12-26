@@ -33,7 +33,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="1.0.0"
+VERSION="1.0.1"
 export DEBIAN_FRONTEND=noninteractive
 
 WAN_IF=""

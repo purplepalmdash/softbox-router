@@ -2,6 +2,7 @@
 title: dnsmasq DHCP/DNS 与静态租约
 labels: type/task, area/network, priority/P1
 milestone: M1 核心安装与网络
+state: closed
 ---
 
 ## 背景

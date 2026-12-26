@@ -1,5 +1,9 @@
 # SoftBox Router
 
+[![CI](https://github.com/purplepalmdash/softbox-router/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/purplepalmdash/softbox-router/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/purplepalmdash/softbox-router)](https://github.com/purplepalmdash/softbox-router/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **把一台 Ubuntu 22.04 Desktop 小主机，快速变成一台可配置性极强的软路由。**
 
 > SoftBox Router turns an Ubuntu 22.04 Desktop mini PC into a fully configurable home router —
@@ -121,11 +125,11 @@ sudo bash install.sh
 
 ## 交付物 / Release
 
-- 首个公开版本 **v1.0.0**：
-  - 交付包：`dist/softbox-router-v1.0.0.tar.gz`（含 `install.sh`、`configs/`、`dashboard/`、`scripts/`、`docs/`、README/ROADMAP/CHANGELOG 等）
-  - 校验文件：`dist/softbox-router-v1.0.0.tar.gz.sha256`
+- 首个公开版本 **v1.0.0**，当前版本 **v1.0.1**：
+  - 交付包：`dist/softbox-router-v1.0.1.tar.gz`（含 `install.sh`、`configs/`、`dashboard/`、`scripts/`、`docs/`、社区文档、README/ROADMAP/CHANGELOG 等）
+  - 校验文件：`dist/softbox-router-v1.0.1.tar.gz.sha256`
   - Release 说明：[RELEASE_NOTES.md](RELEASE_NOTES.md)
-- 自行构建交付包：`bash scripts/build-release.sh`（默认 VERSION=1.0.0）。
+- 自行构建交付包：`bash scripts/build-release.sh`（默认 VERSION=1.0.1）。
 - 上传 GitHub 的仓库名/描述/topics/Release 步骤见 [docs/publishing.md](docs/publishing.md)。
 
 ## 目录结构
@@ -133,6 +137,7 @@ sudo bash install.sh
 ```
 softbox-router/
 ├── README.md / ROADMAP.md / CHANGELOG.md / RELEASE_NOTES.md / LICENSE
+├── CONTRIBUTING.md · SECURITY.md · CODE_OF_CONDUCT.md  # 贡献指南 / 安全策略 / 行为准则
 ├── install.sh                  # 一键安装（自动探测网卡；参数校验；配置渲染；服务启用；凭据输出）
 ├── configs/                    # 配置模板（canonical）
 │   ├── nftables.conf · nftables.d/port-forwards.nft
@@ -179,6 +184,12 @@ softbox-router/
 - **已实测**：Ubuntu 22.04.5 x86_64（KVM 虚拟机，N100 宿主，2 vCPU / 8GB）；WAN virtio、LAN PCI 透传 RTL8111/8168、WiFi RTL8821CE。LAN 端到端实测约 **107 MiB/s（≈1GbE 线速）**；5GHz VHT80 ch149 AP 可用；30 条端口转发 / 7 条静态租约 / 8 服务冷启动自恢复；v2rayA TPROXY 下 google 204 / youtube 200 / DNS 正常。
 - **未逐一验证**：所有无线网卡/驱动组合；无 WiFi 网卡主机；非 Ubuntu 22.04 的发行版；Wi-Fi 6/6E/7 高性能 AP；高并发多流极限性能。
 - 详细基线、踩坑与参数说明见 `docs/`。
+
+## 参与贡献与安全
+
+- 欢迎 Issue / PR：贡献流程与本地自检见 [CONTRIBUTING.md](CONTRIBUTING.md)；路线图与后续可认领任务见 [ROADMAP.md](ROADMAP.md) 与 GitHub Issues（`help wanted` / `good first issue`）。
+- 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要在公开 Issue 中贴出真实密码/订阅/节点/内网信息。
+- 社区行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 ## 致谢与许可
 

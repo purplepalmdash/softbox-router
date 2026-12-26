@@ -1,5 +1,11 @@
 # Roadmap
 
+## v1.0.1（开源规范补全，已完成）
+
+- [x] `CONTRIBUTING.md` / `SECURITY.md` / `CODE_OF_CONDUCT.md`
+- [x] README 徽章与社区入口；交付包纳入社区文档
+- [x] Issue 同步支持 `state: closed` 自动关闭已完成任务（0001–0010 已关闭）
+
 ## v1.0.0（首个公开版本，已完成）
 
 - [x] 一键安装脚本：网卡自动探测（WAN=默认路由网卡 / LAN=第二块有线网卡 / WiFi=无线网卡），可用 `--wan-if/--lan-if/--wifi-if` 覆盖
@@ -24,3 +30,5 @@
 - [ ] WireGuard 服务端/客户端管理（含二维码导出）
 - [ ] 容器化/CI 测试（多网卡模拟、hostapd 虚拟射频）
 - [ ] 英文 README / 文档（i18n）
+
+> AI生成

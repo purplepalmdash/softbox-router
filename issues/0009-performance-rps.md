@@ -2,6 +2,7 @@
 title: 性能优化：RPS 分核 + LAN 桥端口保障
 labels: type/task, area/network, priority/P2
 milestone: M4 质量、文档与发布
+state: closed
 ---
 
 ## 背景

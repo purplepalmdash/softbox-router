@@ -2,6 +2,7 @@
 title: LAN 网关 + nftables NAT/防火墙（含 TPROXY/redirect 兼容）
 labels: type/task, area/network, priority/P1
 milestone: M1 核心安装与网络
+state: closed
 ---
 
 ## 背景

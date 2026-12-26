@@ -2,6 +2,7 @@
 title: 文档体系、截图、Issue/PM 数据与 v1.0.0 交付包（Release）
 labels: type/docs, area/tooling, priority/P1
 milestone: M4 质量、文档与发布
+state: closed
 ---
 
 ## 背景
